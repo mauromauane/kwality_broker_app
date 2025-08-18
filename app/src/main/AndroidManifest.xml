@@ -13,7 +13,7 @@
 
         >
         <activity
-            android:name="com.example.kwality.LoginActivity"
+            android:name="com.example.kwality.controller.LaunchRouterActivity"
             android:exported="true"
 
             >
@@ -37,12 +37,15 @@
             android:theme="@style/Theme.kwality.DarkActionBar"
             android:label="Facturas">
         </activity>
-      <!--  <activity android:name=".MainActivity"
+        <activity android:name=".controller.BiometricLoginActivity"
+            android:theme="@style/Theme.Kwality.Login">
+        </activity>
+        <activity android:name="com.example.kwality.controller.OtpActivity"
             android:theme="@style/Theme.Kwality.Login">
         </activity>
         <activity android:name="com.example.kwality.LoginActivity"
             android:theme="@style/Theme.Kwality.Login">
-        </activity>-->
+        </activity>
         <meta-data
             android:name="com.google.android.geo.API_KEY"
             android:value="AIzaSyAMRW9dUZnP7IP8LDjVU7swa8-ixrrHa8I"/>

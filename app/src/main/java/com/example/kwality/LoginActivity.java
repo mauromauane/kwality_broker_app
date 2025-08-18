@@ -15,6 +15,9 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.kwality.R;
+import com.example.kwality.controller.BiometricLoginActivity;
+import com.example.kwality.controller.LoginOTPResponse;
+import com.example.kwality.controller.OtpActivity;
 import com.example.kwality.model.PolicyDetailsResponse;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
@@ -47,64 +50,16 @@ public class LoginActivity extends AppCompatActivity {
         btnLogin        = findViewById(R.id.btnLogin);
         flLoadingOverlay = findViewById(R.id.flLoadingOverlay);
 
-        // social buttons (inside the inner LinearLayout)
-        ibApple    = findViewById(R.id.btnApple);
-        ibFacebook = findViewById(R.id.btnFacebook);
-        ibGoogle   = findViewById(R.id.btnGoogle);
-
-        // handle Login tap
-      /*  btnLogin.setOnClickListener(v -> {
-            String email = etLoginEmail.getText().toString().trim();
-            String pass  = etLoginPassword.getText() .toString();
-
-          /*  if (email.isEmpty()) {
-                etLoginEmail.setError("Email required");
-                etLoginEmail.requestFocus();
-                return;
-            }
-            if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-                etLoginEmail.setError("Enter a valid email");
-                etLoginEmail.requestFocus();
-                return;
-            }
-            if (pass.isEmpty()) {
-                etLoginPassword.setError("Password required");
-                etLoginPassword.requestFocus();
-                return;
-            }
-            if (pass.length() < 6) {
-                etLoginPassword.setError("Min 6 characters");
-                etLoginPassword.requestFocus();
-                return;
-            }
-            Intent intent = new Intent(LoginActivity.this, MainActivity.class);
-            startActivity(intent);
-            finish(); // close this activity so the user can't return to it
-          //  Toast.makeText(this, "Logging in…", Toast.LENGTH_SHORT).show();
-        }); */
-
         btnLogin.setOnClickListener(v -> {
             showLoading(true);
             callPolicyDetailsApi();
+
+          //  Intent intent = new Intent(LoginActivity.this, OtpActivity.class);
+           // intent.putExtra("policy_data", policyDetailsResponse);*
+           // startActivity(intent);
         });
 
-        // handle Apple login
-        ibApple.setOnClickListener(v -> {
-            // TODO: trigger Apple sign-in flow
-            Toast.makeText(this, "Sign in with Apple", Toast.LENGTH_SHORT).show();
-        });
 
-        // handle Facebook login
-        ibFacebook.setOnClickListener(v -> {
-            // TODO: trigger Facebook login SDK
-            Toast.makeText(this, "Sign in with Facebook", Toast.LENGTH_SHORT).show();
-        });
-
-        // handle Google login
-        ibGoogle.setOnClickListener(v -> {
-            // TODO: trigger Google Sign-In API
-            Toast.makeText(this, "Sign in with Google", Toast.LENGTH_SHORT).show();
-        });
     }
 
     private void showLoading(boolean show) {
@@ -127,7 +82,7 @@ public class LoginActivity extends AppCompatActivity {
 
                 }
                 else {
-                    String API_URL_BASE = "http://35.223.215.217:8080/insurance/api/v1/policies/details?policyNumber="+policy+"&phoneNumber=258"+mobile;
+                    String API_URL_BASE = "http://35.223.215.217:8080/insurance/api/v1/login?policyNumber="+policy+"&phoneNumber=258"+mobile;
                     URL url = new URL(API_URL_BASE);
                     HttpURLConnection connection = (HttpURLConnection) url.openConnection();
                     connection.setRequestMethod("GET");
@@ -151,15 +106,20 @@ public class LoginActivity extends AppCompatActivity {
                         showLoading(false);
 
                         Gson gson = new Gson();
-                        PolicyDetailsResponse policyDetailsResponse = gson.fromJson(response.toString(), PolicyDetailsResponse.class);
+                        LoginOTPResponse loginOTPResponse = gson.fromJson(response.toString(), LoginOTPResponse.class);
 
 
-
-                        if (policyDetailsResponse.getStatus() == null) {
-
-                            Intent intent = new Intent(LoginActivity.this, MainActivity.class);
-                            intent.putExtra("policy_data", policyDetailsResponse);
-                            startActivity(intent);
+                        if (loginOTPResponse != null) {
+                            if(loginOTPResponse.getAuthOtpIid()>0) {
+                                Intent intent = new Intent(LoginActivity.this, OtpActivity.class);
+                                intent.putExtra("policy_id", policy);
+                                intent.putExtra("mobile", mobile);
+                                intent.putExtra("otp_id", String.valueOf(loginOTPResponse.getAuthOtpIid()));
+                                startActivity(intent);
+                            }
+                            else{
+                                Toast.makeText(LoginActivity.this, "Invalid OTP ", Toast.LENGTH_LONG).show();
+                            }
                         } else {
                             Toast.makeText(LoginActivity.this, "User not found ", Toast.LENGTH_LONG).show();
                         }

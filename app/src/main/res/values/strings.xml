@@ -19,5 +19,13 @@
     <string name="documento_prompt">Selecione o tipo de documento</string>
     <string name="login_with_apple">Login with apple</string>
     <string name="campaign">&#xe99a;</string>
+    <string name="biometric_icon">Biometric icon</string>
+    <string name="biometric_title">Autenticação Biométrica</string>
+    <string name="biometric_subtitle">Use a sua impressão digital para continuar</string>
+    <string name="label_telemovel">Telemóvel</string>
+    <string name="label_apolice">Apólice</string>
+    <string name="policy_placeholder">****-**** </string>
+    <string name="btn_authenticate">Autenticar com impressão digital</string>
+    <string name="biometric_fallback_hint">Se a biometria falhar, verifique as credenciais ou tente novamente.</string>
 
 </resources>

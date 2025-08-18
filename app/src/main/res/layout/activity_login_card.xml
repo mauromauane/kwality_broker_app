@@ -7,8 +7,6 @@
     android:layout_height="match_parent"
     android:background="@android:color/white">
 
-    <!-- Curved header background -->
-    <!-- Curved Header Background -->
     <View
         android:id="@+id/curveHeader"
         android:layout_width="0dp"
@@ -18,7 +16,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
 
-    <!-- Greeting with Icon -->
     <LinearLayout
         android:id="@+id/headerContent"
         android:layout_width="wrap_content"
@@ -74,6 +71,7 @@
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             app:boxBackgroundMode="outline"
             app:boxStrokeColor="@color/primary_500"
+
             app:boxStrokeWidth="1dp"
             app:boxStrokeWidthFocused="2dp">
 
@@ -82,6 +80,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:inputType="number"
+                android:text="846906536"
                 android:background="@null"/>
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -103,6 +102,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:inputType="number"
+                android:text="111111"
                 android:background="@null"/>
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -117,106 +117,6 @@
             android:textColor="@android:color/white"
             app:backgroundTint="@color/primary_500"
             android:layout_marginTop="24dp"/>
-
-        <!-- OR Separator -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="16dp">
-
-            <View
-                android:layout_width="0dp"
-                android:layout_height="1dp"
-                android:layout_weight="1"
-                android:background="@color/divider"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="OU"
-                android:textColor="@color/gray"
-                android:layout_marginHorizontal="8dp"/>
-
-            <View
-                android:layout_width="0dp"
-                android:layout_height="1dp"
-                android:layout_weight="1"
-                android:background="@color/divider"/>
-        </LinearLayout>
-
-        <!-- Social Logins -->
-        <LinearLayout
-            android:id="@+id/llSocialVertical"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:layout_marginTop="16dp">
-
-            <!-- Apple -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnApple"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="8dp"
-                android:text="Apple"
-                android:textAllCaps="false"
-                android:textColor="#000000"
-                app:backgroundTint="@android:color/transparent"
-                app:strokeColor="#000000"
-                app:strokeWidth="1dp"
-                app:cornerRadius="5dp"
-                app:icon="@drawable/ic_apple"
-                app:iconTint="#000000"
-                app:iconGravity="textStart"
-                app:iconPadding="8dp"/>
-
-            <View android:layout_width="match_parent" android:layout_height="8dp"/>
-
-            <!-- Facebook -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnFacebook"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="5dp"
-                android:text="Facebook"
-                android:textAllCaps="false"
-                android:textColor="#1877F2"
-                app:backgroundTint="@android:color/transparent"
-                app:strokeColor="#1877F2"
-                app:strokeWidth="1dp"
-                app:cornerRadius="5dp"
-                app:icon="@drawable/ic_facebook"
-                app:iconTint="#1877F2"
-                app:iconGravity="textStart"
-                app:iconPadding="8dp"/>
-
-            <View android:layout_width="match_parent" android:layout_height="8dp"/>
-
-            <!-- Google -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnGoogle"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="5dp"
-                android:text="Google"
-                android:textAllCaps="false"
-                android:textColor="#4285F4"
-                app:backgroundTint="@android:color/transparent"
-                app:strokeColor="#DB4437"
-                app:strokeWidth="1dp"
-                app:cornerRadius="5dp"
-                app:icon="@drawable/ic_google"
-                app:iconTint="#DB4437"
-                app:iconGravity="textStart"
-                app:iconPadding="8dp"/>
-        </LinearLayout>
     </LinearLayout>
 
     <!-- Spinner overlay -->
